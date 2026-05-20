@@ -76,9 +76,23 @@ public class RecommendationService {
 
     private List<String> extractSuggestedTitles(List<Review> reviews, List<LibraryEntry> history, Set<String> favoriteGenres) {
         Set<String> titles = new LinkedHashSet<>();
-        favoriteGenres.forEach(genre -> titles.add("A new " + genre + " discovery"));
-        reviews.stream().limit(2).forEach(review -> titles.add("If you liked " + review.getBook().getTitle() + ", try a similar modern classic"));
-        history.stream().limit(2).forEach(entry -> titles.add("Readers who enjoy " + entry.getBook().getTitle() + " also like thoughtful literary fiction"));
+        if (favoriteGenres != null) {
+            favoriteGenres.stream()
+                    .filter(genre -> genre != null && !genre.isBlank())
+                    .forEach(genre -> titles.add("A new " + genre + " discovery"));
+        }
+        if (reviews != null) {
+            reviews.stream()
+                    .filter(review -> review.getBook() != null && review.getBook().getTitle() != null && !review.getBook().getTitle().isBlank())
+                    .limit(2)
+                    .forEach(review -> titles.add("If you liked " + review.getBook().getTitle() + ", try a similar modern classic"));
+        }
+        if (history != null) {
+            history.stream()
+                    .filter(entry -> entry.getBook() != null && entry.getBook().getTitle() != null && !entry.getBook().getTitle().isBlank())
+                    .limit(2)
+                    .forEach(entry -> titles.add("Readers who enjoy " + entry.getBook().getTitle() + " also like thoughtful literary fiction"));
+        }
         if (titles.isEmpty()) {
             titles.add("The Midnight Library");
             titles.add("A Man Called Ove");

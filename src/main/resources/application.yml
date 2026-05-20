@@ -17,6 +17,14 @@ spring:
       max-file-size: 5MB
       max-request-size: 5MB
   ai:
+    model:
+      chat: ${AI_CHAT_PROVIDER:none}
+      audio:
+        speech: none
+        transcription: none
+      embedding: none
+      image: none
+      moderation: none
     openai:
       api-key: ${OPENAI_API_KEY:}
       chat:

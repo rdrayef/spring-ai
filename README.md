@@ -58,6 +58,7 @@ export DB_PORT=5432
 export DB_NAME=readersblog
 export DB_USERNAME=postgres
 export DB_PASSWORD=postgres
+export AI_CHAT_PROVIDER=none
 export OPENAI_API_KEY=your_openai_api_key
 ```
 
@@ -88,6 +89,13 @@ The frontend expects the backend at `http://localhost:8080/api`.
 - Public/private reading lists
 - Social posts and comments
 - Personalized recommendation endpoint using Spring AI with fallback text if no OpenAI key is configured
+
+To enable real OpenAI recommendations instead of fallback text:
+
+```bash
+export AI_CHAT_PROVIDER=openai
+export OPENAI_API_KEY=your_openai_api_key
+```
 
 ## Example API Endpoints
 
